@@ -66,6 +66,17 @@ app.post('/jobs', (req, res) => {
   );
 });
 
+// 404 handler for undefined routes
+app.use((req, res) => {
+  res.status(404).json({ error: 'Route not found' });
+});
+
+// Global error handler
+app.use((err, req, res, next) => {
+  console.error('Unhandled error:', err.stack);
+  res.status(500).json({ error: 'Internal server error' });
+});
+
 // Start server with database initialization
 const startServer = async () => {
   try {
