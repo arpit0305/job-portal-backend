@@ -24,6 +24,15 @@ app.get('/jobs', (req, res) => {
 const startServer = async () => {
   try {
     await initDB();
+    app.get('/jobs/:id', (req, res) => {
+  // Task 4 will query the database for a single job by ID
+  res.status(200).json({ id: req.params.id, title: 'Placeholder' });
+});
+
+app.post('/jobs', (req, res) => {
+  // Task 3 will implement database insert with validation
+  res.status(201).json({ message: 'Job created (placeholder)' });
+});
     app.listen(5000, () => {
       console.log('Server listening on port 5000');
     });
