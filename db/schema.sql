@@ -1,0 +1,10 @@
+CREATE TABLE IF NOT EXISTS jobs (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  title TEXT NOT NULL,
+  company TEXT NOT NULL,
+  url TEXT NOT NULL,
+  description TEXT,
+  location TEXT,
+  job_type TEXT,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
