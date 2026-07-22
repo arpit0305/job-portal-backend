@@ -23,7 +23,19 @@ app.get('/jobs', (req, res) => {
 });
 
 app.get('/jobs/:id', (req, res) => {
-  res.status(200).json({ id: req.params.id, title: 'Placeholder' });
+  const { getDB } = require('./db');
+  const db = getDB();
+  const { id } = req.params;
+
+  db.get('SELECT * FROM jobs WHERE id = ?', [id], (err, row) => {
+    if (err) {
+      return res.status(500).json({ error: 'Database error: ' + err.message });
+    }
+    if (!row) {
+      return res.status(404).json({ error: 'Job not found' });
+    }
+    res.status(200).json(row);
+  });
 });
 
 app.post('/jobs', (req, res) => {
